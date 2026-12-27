@@ -1,0 +1,162 @@
+{
+ "id": "save_the_cat.v0",
+ "name": "Save the Cat (Snyder)",
+ "origin": "Snyder 2005",
+ "philosophy": "beat-sheet, industry-standard pacing",
+ "slots": [
+  {
+   "beat_type": "STASIS",
+   "window": [
+    0.0,
+    0.01
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "THEME_STATED",
+   "window": [
+    0.04,
+    0.06
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "SETUP",
+   "window": [
+    0.0,
+    0.1
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "INCITING",
+   "window": [
+    0.1,
+    0.12
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "arc enters motion",
+   "repeat": false
+  },
+  {
+   "beat_type": "DEBATE",
+   "window": [
+    0.1,
+    0.2
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "THRESHOLD",
+   "window": [
+    0.2,
+    0.25
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "break into two: arc commits",
+   "repeat": false
+  },
+  {
+   "beat_type": "B_STORY",
+   "window": [
+    0.28,
+    0.32
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "FUN_GAMES",
+   "window": [
+    0.28,
+    0.55
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": true
+  },
+  {
+   "beat_type": "MIDPOINT",
+   "window": [
+    0.5,
+    0.55
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "stakes raised: false victory or defeat",
+   "repeat": false
+  },
+  {
+   "beat_type": "ESCALATION",
+   "window": [
+    0.55,
+    0.75
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "bad guys close in",
+   "repeat": true
+  },
+  {
+   "beat_type": "ALL_IS_LOST",
+   "window": [
+    0.72,
+    0.78
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "DARK_NIGHT",
+   "window": [
+    0.75,
+    0.85
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "arc bottoms out",
+   "repeat": false
+  },
+  {
+   "beat_type": "BREAK_INTO_THREE",
+   "window": [
+    0.8,
+    0.85
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "CLIMAX",
+   "window": [
+    0.85,
+    0.99
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "finale: lie accepted or rejected",
+   "repeat": false
+  },
+  {
+   "beat_type": "RESOLUTION",
+   "window": [
+    0.98,
+    1.0
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "final image mirrors opening",
+   "repeat": false
+  }
+ ],
+ "invariants": [
+  "opening_final_image_mirror",
+  "midpoint_raises_stakes"
+ ]
+}

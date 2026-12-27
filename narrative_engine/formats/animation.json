@@ -1,0 +1,14 @@
+{
+ "id": "animation",
+ "name": "Animation",
+ "base_format": "film",
+ "modifiers": {
+  "runtime_band": [
+   "short",
+   "feature"
+  ],
+  "segment_friendly": true,
+  "tone_notes": "visual set-pieces may carry FUN_GAMES weight"
+ },
+ "notes": "inherits base format; adds production/tone modifiers"
+}

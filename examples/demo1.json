@@ -1,0 +1,474 @@
+{
+ "story": {
+  "id": "demo1",
+  "title": "The Brass Locket",
+  "genre": "thriller",
+  "tone": "grounded neo-noir",
+  "stakes": "her brother's name vs. her life",
+  "skeleton_id": "three_act.v0",
+  "protagonist_id": "char_mara",
+  "nonlinear": false,
+  "blend": {},
+  "characters": {
+   "char_mara": {
+    "name": "Mara Voss",
+    "vogler": [
+     {
+      "role": "HERO",
+      "start": "0%",
+      "end": "100%"
+     }
+    ],
+    "pearson": [
+     "REBEL",
+     "EXPLORER"
+    ],
+    "propp": [],
+    "mirror_of": null,
+    "arc": {
+     "type": "POSITIVE",
+     "want": "clear her brother's name",
+     "need": "accept help; she cannot act alone",
+     "lie": "trust no one; alone means safe",
+     "truth": "trust is a weapon too",
+     "checkpoints": [
+      {
+       "beat": "bt_a1",
+       "state": "lie_intact"
+      },
+      {
+       "beat": "bt_b1",
+       "state": "lie_shaken"
+      },
+      {
+       "beat": "beat_lock2",
+       "state": "truth_accepted"
+      }
+     ],
+     "influence": null
+    }
+   },
+   "char_dane": {
+    "name": "Dane Krych",
+    "vogler": [
+     {
+      "role": "SHADOW",
+      "start": "20%",
+      "end": "100%"
+     }
+    ],
+    "pearson": [
+     "RULER"
+    ],
+    "propp": [
+     {
+      "role": "VILLAIN",
+      "start": "0%",
+      "end": "100%"
+     }
+    ],
+    "mirror_of": "char_mara",
+    "arc": {
+     "type": "FALL",
+     "want": "bury the dockyard evidence",
+     "lie": "control means safety",
+     "truth": "control is the prison",
+     "checkpoints": [
+      {
+       "beat": "bt_b1",
+       "state": "lie_intact"
+      },
+      {
+       "beat": "beat_lock2",
+       "state": "lie_triumphant"
+      }
+     ],
+     "influence": null
+    }
+   }
+  },
+  "environments": {
+   "env_home": {
+    "name": "Mara's flat",
+    "chronotope": "HOME",
+    "affordances": [
+     "intimacy",
+     "concealment"
+    ],
+    "pressure": "CONTAINED",
+    "secrecy": "high",
+    "register": "ordinary_world"
+   },
+   "env_dock": {
+    "name": "Kestrel Dockyard",
+    "chronotope": "ENCLOSURE",
+    "affordances": [
+     "concealment",
+     "verticality",
+     "restricted_access"
+    ],
+    "pressure": "ESCALATING",
+    "secrecy": "medium",
+    "register": "special_world"
+   }
+  },
+  "props": {
+   "prop_locket": {
+    "name": "The brass locket",
+    "charge": "HIGH",
+    "planted_at": "beat_lock1",
+    "payoff_at": "beat_lock2",
+    "transformation": "symbolic"
+   }
+  }
+ },
+ "graph": {
+  "nodes": [
+   {
+    "id": "film",
+    "scale": "FILM",
+    "beat_type": "ESCALATION",
+    "summary": "Mara's trust arc \u2014 full story",
+    "pos": 0.0,
+    "dur": 1.0,
+    "slot_bound": false
+   },
+   {
+    "id": "act1",
+    "scale": "ACT",
+    "beat_type": "STASIS",
+    "summary": "ordinary world destabilized",
+    "pos": 0.0,
+    "dur": 0.2,
+    "slot_bound": false,
+    "parent": "film"
+   },
+   {
+    "id": "act2",
+    "scale": "ACT",
+    "beat_type": "ESCALATION",
+    "summary": "pressure closes in",
+    "pos": 0.25,
+    "dur": 0.45,
+    "slot_bound": false,
+    "parent": "film"
+   },
+   {
+    "id": "act3",
+    "scale": "ACT",
+    "beat_type": "ESCALATION",
+    "summary": "confrontation and fallout",
+    "pos": 0.7,
+    "dur": 0.3,
+    "slot_bound": false,
+    "parent": "film"
+   },
+   {
+    "id": "seq1",
+    "scale": "SEQUENCE",
+    "beat_type": "STASIS",
+    "summary": "the indictment",
+    "pos": 0.0,
+    "dur": 1.0,
+    "slot_bound": false,
+    "parent": "act1"
+   },
+   {
+    "id": "seq2",
+    "scale": "SEQUENCE",
+    "beat_type": "ESCALATION",
+    "summary": "the dockyard",
+    "pos": 0.0,
+    "dur": 1.0,
+    "slot_bound": false,
+    "parent": "act2"
+   },
+   {
+    "id": "seq3",
+    "scale": "SEQUENCE",
+    "beat_type": "CRISIS",
+    "summary": "endgame",
+    "pos": 0.0,
+    "dur": 1.0,
+    "slot_bound": false,
+    "parent": "act3"
+   },
+   {
+    "id": "sc1a",
+    "scale": "SCENE",
+    "beat_type": "INCITING",
+    "summary": "Dane's indictment forces Mara to run",
+    "pos": 0.4,
+    "dur": 0.4,
+    "location": "env_home",
+    "arc_deltas": [
+     {
+      "character": "char_mara",
+      "from_state": "lie_intact",
+      "to_state": "lie_intact"
+     },
+     {
+      "character": "char_dane",
+      "from_state": "lie_intact",
+      "to_state": "lie_intact"
+     }
+    ],
+    "conflict": {
+     "predicate": "flee or stay and fight",
+     "stakes": "her freedom vs. her brother's case"
+    },
+    "parent": "seq1"
+   },
+   {
+    "id": "sc1b",
+    "scale": "SCENE",
+    "beat_type": "SETUP",
+    "summary": "Mara plants the locket in her flat before running",
+    "pos": 0.85,
+    "dur": 0.15,
+    "location": "env_home",
+    "setup": [
+     "prop_locket"
+    ],
+    "parent": "seq1"
+   },
+   {
+    "id": "sc2a",
+    "scale": "SCENE",
+    "beat_type": "MIDPOINT",
+    "summary": "ambush at the dockyard; Mara's lie shaken",
+    "pos": 0.56,
+    "dur": 0.4,
+    "location": "env_dock",
+    "arc_deltas": [
+     {
+      "character": "char_mara",
+      "from_state": "lie_intact",
+      "to_state": "lie_shaken"
+     },
+     {
+      "character": "char_dane",
+      "from_state": "lie_intact",
+      "to_state": "lie_shaken"
+     }
+    ],
+    "conflict": {
+     "predicate": "trust the dockworker or expose herself",
+     "stakes": "ally vs. cover"
+    },
+    "parent": "seq2"
+   },
+   {
+    "id": "sc3a",
+    "scale": "SCENE",
+    "beat_type": "CRISIS",
+    "summary": "all is lost: Dane has the locket",
+    "pos": 0.1,
+    "dur": 0.3,
+    "location": "env_dock",
+    "arc_deltas": [
+     {
+      "character": "char_mara",
+      "from_state": "lie_shaken",
+      "to_state": "lie_shaken"
+     }
+    ],
+    "conflict": {
+     "predicate": "surrender the ledger or lose the locket",
+     "stakes": "evidence vs. family tie"
+    },
+    "parent": "seq3"
+   },
+   {
+    "id": "sc3b",
+    "scale": "SCENE",
+    "beat_type": "CLIMAX",
+    "summary": "Mara trusts the dock crew; the locket opens",
+    "pos": 0.6,
+    "dur": 0.4,
+    "location": "env_dock",
+    "arc_deltas": [
+     {
+      "character": "char_mara",
+      "from_state": "lie_shaken",
+      "to_state": "truth_accepted"
+     },
+     {
+      "character": "char_dane",
+      "from_state": "lie_shaken",
+      "to_state": "lie_triumphant"
+     }
+    ],
+    "payoff": [
+     "prop_locket"
+    ],
+    "conflict": {
+     "predicate": "open the locket publicly or keep running",
+     "stakes": "vulnerability vs. safety"
+    },
+    "parent": "seq3"
+   },
+   {
+    "id": "bt_a1",
+    "scale": "BEAT",
+    "beat_type": "INCITING",
+    "summary": "warrant served at dawn; Mara bolts",
+    "pos": 0.0,
+    "dur": 1.0,
+    "parent": "sc1a",
+    "conflict": {
+     "predicate": "obey or run",
+     "stakes": "liberty"
+    }
+   },
+   {
+    "id": "beat_lock1",
+    "scale": "BEAT",
+    "beat_type": "SETUP",
+    "summary": "locket glints as she packs \u2014 she hides it",
+    "pos": 0.0,
+    "dur": 1.0,
+    "parent": "sc1b",
+    "setup": [
+     "prop_locket"
+    ]
+   },
+   {
+    "id": "bt_b1",
+    "scale": "BEAT",
+    "beat_type": "MIDPOINT",
+    "summary": "dockworker takes a bullet meant for her",
+    "pos": 0.0,
+    "dur": 1.0,
+    "parent": "sc2a",
+    "arc_deltas": [
+     {
+      "character": "char_mara",
+      "from_state": "lie_intact",
+      "to_state": "lie_shaken"
+     }
+    ],
+    "conflict": {
+     "predicate": "leave him or stay",
+     "stakes": "cover vs. debt"
+    }
+   },
+   {
+    "id": "bt_c1",
+    "scale": "BEAT",
+    "beat_type": "CRISIS",
+    "summary": "Dane's crew tosses the flat; locket gone",
+    "pos": 0.0,
+    "dur": 1.0,
+    "parent": "sc3a",
+    "conflict": {
+     "predicate": "chase or regroup",
+     "stakes": "evidence vs. survival"
+    }
+   },
+   {
+    "id": "beat_lock2",
+    "scale": "BEAT",
+    "beat_type": "CLIMAX",
+    "summary": "locket opens: the ledger microdot inside",
+    "pos": 0.0,
+    "dur": 1.0,
+    "parent": "sc3b",
+    "payoff": [
+     "prop_locket"
+    ]
+   }
+  ],
+  "parent_links_note": "scenes parented via nodes above (sc1a->seq1 etc.)",
+  "causal": [
+   [
+    "film",
+    "act1"
+   ],
+   [
+    "act1",
+    "act2"
+   ],
+   [
+    "act2",
+    "act3"
+   ],
+   [
+    "act1",
+    "seq1"
+   ],
+   [
+    "act2",
+    "seq2"
+   ],
+   [
+    "act3",
+    "seq3"
+   ],
+   [
+    "seq1",
+    "sc1a"
+   ],
+   [
+    "sc1a",
+    "sc1b"
+   ],
+   [
+    "seq2",
+    "sc2a"
+   ],
+   [
+    "seq2",
+    "sc3a"
+   ],
+   [
+    "sc2a",
+    "sc3a"
+   ],
+   [
+    "seq3",
+    "sc3b"
+   ],
+   [
+    "sc3a",
+    "sc3b"
+   ],
+   [
+    "sc1a",
+    "bt_a1"
+   ],
+   [
+    "bt_a1",
+    "beat_lock1"
+   ],
+   [
+    "sc1b",
+    "beat_lock1"
+   ],
+   [
+    "beat_lock1",
+    "bt_b1"
+   ],
+   [
+    "sc2a",
+    "bt_b1"
+   ],
+   [
+    "bt_b1",
+    "bt_c1"
+   ],
+   [
+    "sc3a",
+    "bt_c1"
+   ],
+   [
+    "bt_c1",
+    "beat_lock2"
+   ],
+   [
+    "sc3b",
+    "beat_lock2"
+   ]
+  ]
+ }
+}

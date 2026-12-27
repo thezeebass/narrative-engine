@@ -1,0 +1,81 @@
+{
+ "story": {
+  "id": "locket_gen",
+  "title": "The Brass Locket",
+  "genre": "thriller",
+  "tone": "grounded neo-noir",
+  "stakes": "her brother's name vs. her life",
+  "skeleton_id": "three_act.v0",
+  "protagonist_id": "char_mara",
+  "format_id": "film",
+  "characters": {
+   "char_mara": {
+    "name": "Mara Voss",
+    "vogler": [
+     {
+      "role": "HERO"
+     }
+    ],
+    "pearson": [
+     "REBEL",
+     "EXPLORER"
+    ],
+    "arc": {
+     "type": "POSITIVE",
+     "want": "clear her brother's name",
+     "need": "accept help; she cannot act alone",
+     "lie": "trust no one; alone means safe",
+     "truth": "trust is a weapon too"
+    }
+   },
+   "char_dane": {
+    "name": "Dane Krych",
+    "vogler": [
+     {
+      "role": "SHADOW"
+     }
+    ],
+    "pearson": [
+     "RULER"
+    ],
+    "mirror_of": "char_mara",
+    "arc": {
+     "type": "FALL",
+     "want": "bury the dockyard evidence",
+     "lie": "control means safety",
+     "truth": "control is the prison"
+    }
+   }
+  },
+  "environments": {
+   "env_home": {
+    "name": "Mara's flat",
+    "chronotope": "HOME",
+    "affordances": [
+     "intimacy",
+     "concealment"
+    ],
+    "pressure": "CONTAINED",
+    "register": "ordinary_world"
+   },
+   "env_dock": {
+    "name": "Kestrel Dockyard",
+    "chronotope": "ENCLOSURE",
+    "affordances": [
+     "concealment",
+     "verticality",
+     "restricted_access"
+    ],
+    "pressure": "ESCALATING",
+    "register": "special_world"
+   }
+  },
+  "props": {
+   "prop_locket": {
+    "name": "The brass locket",
+    "charge": "HIGH",
+    "transformation": "symbolic"
+   }
+  }
+ }
+}

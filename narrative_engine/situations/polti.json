@@ -1,0 +1,556 @@
+{
+ "version": "0.1",
+ "source": "Polti 1895",
+ "situations": [
+  {
+   "id": "polti.01.supplication",
+   "name": "Supplication",
+   "roles": {
+    "persecutor": "",
+    "suppliant": "",
+    "power": "decision doubtful"
+   },
+   "predicate": "suppliant begs power for protection from persecutor",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "drama",
+    "tragedy"
+   ]
+  },
+  {
+   "id": "polti.02.deliverance",
+   "name": "Deliverance",
+   "roles": {
+    "distress": "",
+    "rescuer": "",
+    "victim": ""
+   },
+   "predicate": "rescuer saves victim from distressing situation",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "action",
+    "adventure"
+   ]
+  },
+  {
+   "id": "polti.03.crime_pursued_by_vengeance",
+   "name": "Crime Pursued by Vengeance",
+   "roles": {
+    "criminal": "",
+    "avenger": ""
+   },
+   "predicate": "avenger punishes the criminal",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "thriller",
+    "revenge",
+    "tragedy"
+   ]
+  },
+  {
+   "id": "polti.04.vengeance_kin_upon_kin",
+   "name": "Vengeance of Kin upon Kin",
+   "roles": {
+    "guilty_kin": "",
+    "avenging_kin": ""
+   },
+   "predicate": "kin avenges kin upon kin",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "tragedy",
+    "crime"
+   ]
+  },
+  {
+   "id": "polti.05.pursuit",
+   "name": "Pursuit",
+   "roles": {
+    "punishment": "",
+    "fugitive": ""
+   },
+   "predicate": "fugitive evades or is captured by punishment",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "thriller",
+    "action",
+    "horror"
+   ]
+  },
+  {
+   "id": "polti.06.disaster",
+   "name": "Disaster",
+   "roles": {
+    "vanquished_power": "",
+    "victorious_enemy": "",
+    "messenger": ""
+   },
+   "predicate": "vanquished power falls to victorious enemy",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "war",
+    "tragedy",
+    "action"
+   ]
+  },
+  {
+   "id": "polti.07.falling_prey_to_cruelty",
+   "name": "Falling Prey to Cruelty or Misfortune",
+   "roles": {
+    "unfortunate": "",
+    "master_of_misfortune": ""
+   },
+   "predicate": "unfortunate suffers at the hands of master of misfortune",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "horror",
+    "drama"
+   ]
+  },
+  {
+   "id": "polti.08.revolt",
+   "name": "Revolt",
+   "roles": {
+    "tyrant": "",
+    "conspirator": ""
+   },
+   "predicate": "conspirator plots against tyrant",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "political",
+    "thriller",
+    "action"
+   ]
+  },
+  {
+   "id": "polti.09.daring_enterprise",
+   "name": "Daring Enterprise",
+   "roles": {
+    "bold_leader": "",
+    "object": "",
+    "adversary": ""
+   },
+   "predicate": "bold leader leads enterprise against adversary to win object",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "action",
+    "adventure",
+    "heist"
+   ]
+  },
+  {
+   "id": "polti.10.abduction",
+   "name": "Abduction",
+   "roles": {
+    "abductor": "",
+    "abducted": "",
+    "guardian": ""
+   },
+   "predicate": "abductor takes abducted from guardian",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "thriller",
+    "action",
+    "crime"
+   ]
+  },
+  {
+   "id": "polti.11.the_enigma",
+   "name": "The Enigma",
+   "roles": {
+    "interrogator": "",
+    "seeker": "",
+    "problem": ""
+   },
+   "predicate": "seeker must solve problem posed by interrogator",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "mystery",
+    "thriller"
+   ]
+  },
+  {
+   "id": "polti.12.obtaining",
+   "name": "Obtaining",
+   "roles": {
+    "solicitor": "",
+    "adversary_or_arbitrator": ""
+   },
+   "predicate": "solicitor obtains object against adversary, or arbitrator decides between parties",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "heist",
+    "drama",
+    "romance"
+   ]
+  },
+  {
+   "id": "polti.13.enmity_of_kin",
+   "name": "Enmity of Kin",
+   "roles": {
+    "hateful_kin": "",
+    "reciprocating_kin": ""
+   },
+   "predicate": "kin hate each other",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "drama",
+    "crime",
+    "tragedy"
+   ]
+  },
+  {
+   "id": "polti.14.rivalry_of_kin",
+   "name": "Rivalry of Kin",
+   "roles": {
+    "preferred_kin": "",
+    "rejected_kin": "",
+    "object": ""
+   },
+   "predicate": "kin rival over object",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "drama",
+    "romance"
+   ]
+  },
+  {
+   "id": "polti.15.murderous_adultery",
+   "name": "Murderous Adultery",
+   "roles": {
+    "adulterers": "",
+    "betrayed": ""
+   },
+   "predicate": "adulterers kill the betrayed",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "crime",
+    "thriller",
+    "noir"
+   ]
+  },
+  {
+   "id": "polti.16.madness",
+   "name": "Madness",
+   "roles": {
+    "madman": "",
+    "victim": ""
+   },
+   "predicate": "madman harms victim",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "horror",
+    "psychological",
+    "drama"
+   ]
+  },
+  {
+   "id": "polti.17.fatal_imprudence",
+   "name": "Fatal Imprudence",
+   "roles": {
+    "imprudent": "",
+    "victim_or_object": ""
+   },
+   "predicate": "imprudent action destroys victim or object",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "tragedy",
+    "disaster"
+   ]
+  },
+  {
+   "id": "polti.18.involuntary_crimes_of_love",
+   "name": "Involuntary Crimes of Love",
+   "roles": {
+    "lover": "",
+    "beloved": "",
+    "revealer": ""
+   },
+   "predicate": "lovers discover their relation is forbidden",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "tragedy",
+    "drama",
+    "romance"
+   ]
+  },
+  {
+   "id": "polti.19.slaying_kin_unrecognized",
+   "name": "Slaying of Kin Unrecognized",
+   "roles": {
+    "slayer": "",
+    "unrecognized_victim": ""
+   },
+   "predicate": "slayer kills kin without recognizing them",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "tragedy",
+    "myth"
+   ]
+  },
+  {
+   "id": "polti.20.self_sacrifice_for_ideal",
+   "name": "Self-Sacrifice for an Ideal",
+   "roles": {
+    "hero": "",
+    "ideal": "",
+    "sacrifice": ""
+   },
+   "predicate": "hero sacrifices all for an ideal",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "war",
+    "drama",
+    "epic"
+   ]
+  },
+  {
+   "id": "polti.21.self_sacrifice_for_kin",
+   "name": "Self-Sacrifice for Kin",
+   "roles": {
+    "hero": "",
+    "kin": "",
+    "sacrifice": ""
+   },
+   "predicate": "hero sacrifices all for kin",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "drama",
+    "epic"
+   ]
+  },
+  {
+   "id": "polti.22.all_sacrificed_for_passion",
+   "name": "All Sacrificed for Passion",
+   "roles": {
+    "lover": "",
+    "object_of_passion": "",
+    "sacrifice": ""
+   },
+   "predicate": "lover sacrifices all for the object of passion",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "romance",
+    "tragedy",
+    "noir"
+   ]
+  },
+  {
+   "id": "polti.23.necessity_of_sacrificing_loved_ones",
+   "name": "Necessity of Sacrificing Loved Ones",
+   "roles": {
+    "sacrificer": "",
+    "loved_one": "",
+    "necessity": ""
+   },
+   "predicate": "sacrificer must sacrifice loved one to necessity",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "tragedy",
+    "drama",
+    "horror"
+   ]
+  },
+  {
+   "id": "polti.24.rivalry_superior_inferior",
+   "name": "Rivalry of Superior and Inferior",
+   "roles": {
+    "superior": "",
+    "inferior": "",
+    "object": ""
+   },
+   "predicate": "unequal rivals compete over object",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "comedy",
+    "drama",
+    "sports"
+   ]
+  },
+  {
+   "id": "polti.25.adultery",
+   "name": "Adultery",
+   "roles": {
+    "deceived_spouse": "",
+    "adulterers": ""
+   },
+   "predicate": "adulterers deceive the spouse",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "drama",
+    "noir",
+    "romance"
+   ]
+  },
+  {
+   "id": "polti.26.crimes_of_love",
+   "name": "Crimes of Love",
+   "roles": {
+    "lover": "",
+    "betrayed": ""
+   },
+   "predicate": "lover destroys the betrayed",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "noir",
+    "thriller",
+    "romance"
+   ]
+  },
+  {
+   "id": "polti.27.discovery_of_dishonor",
+   "name": "Discovery of the Dishonor of a Loved One",
+   "roles": {
+    "discoverer": "",
+    "guilty_one": ""
+   },
+   "predicate": "discoverer uncovers guilt of loved one",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "drama",
+    "mystery"
+   ]
+  },
+  {
+   "id": "polti.28.obstacles_to_love",
+   "name": "Obstacles to Love",
+   "roles": {
+    "lovers": "",
+    "obstacle": ""
+   },
+   "predicate": "lovers face obstacle to their union",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "romance",
+    "comedy",
+    "drama"
+   ]
+  },
+  {
+   "id": "polti.29.an_enemy_loved",
+   "name": "An Enemy Loved",
+   "roles": {
+    "lover": "",
+    "beloved_enemy": "",
+    "hatred": ""
+   },
+   "predicate": "lover loves the enemy of their group",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "romance",
+    "war",
+    "drama"
+   ]
+  },
+  {
+   "id": "polti.30.ambition",
+   "name": "Ambition",
+   "roles": {
+    "ambitious_one": "",
+    "thing_coveted": "",
+    "adversary": ""
+   },
+   "predicate": "ambitious one covets thing against adversary",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "drama",
+    "tragedy",
+    "crime"
+   ]
+  },
+  {
+   "id": "polti.31.conflict_with_a_god",
+   "name": "Conflict with a God",
+   "roles": {
+    "mortal": "",
+    "immortal": ""
+   },
+   "predicate": "mortal strives against immortal",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "myth",
+    "fantasy",
+    "sci-fi"
+   ]
+  },
+  {
+   "id": "polti.32.mistaken_jealousy",
+   "name": "Mistaken Jealousy",
+   "roles": {
+    "jealous_one": "",
+    "object_of_jealousy": "",
+    "supposed_accomplice": "",
+    "author_of_mistake": ""
+   },
+   "predicate": "jealous one punishes innocent object of jealousy",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "drama",
+    "noir",
+    "tragedy"
+   ]
+  },
+  {
+   "id": "polti.33.erroneous_judgment",
+   "name": "Erroneous Judgment",
+   "roles": {
+    "mistaken_one": "",
+    "victim_of_mistake": "",
+    "author_of_mistake": "",
+    "guilty_one": ""
+   },
+   "predicate": "mistaken one judges the wrong party",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "mystery",
+    "drama",
+    "courtroom"
+   ]
+  },
+  {
+   "id": "polti.34.remorse",
+   "name": "Remorse",
+   "roles": {
+    "culprit": "",
+    "victim": "",
+    "interrogator": ""
+   },
+   "predicate": "culprit seeks forgiveness for guilt",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "drama",
+    "crime",
+    "redemption"
+   ]
+  },
+  {
+   "id": "polti.35.recovery_of_a_lost_one",
+   "name": "Recovery of a Lost One",
+   "roles": {
+    "seeker": "",
+    "found_one": ""
+   },
+   "predicate": "seeker recovers the found one",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "drama",
+    "reunion",
+    "adventure"
+   ]
+  },
+  {
+   "id": "polti.36.loss_of_loved_ones",
+   "name": "Loss of Loved Ones",
+   "roles": {
+    "kinsman": "",
+    "loved_one": ""
+   },
+   "predicate": "kinsman loses loved one",
+   "default_scale": "SEQUENCE",
+   "genre_tags": [
+    "tragedy",
+    "drama",
+    "war"
+   ]
+  }
+ ]
+}

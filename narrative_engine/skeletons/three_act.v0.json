@@ -1,0 +1,82 @@
+{
+ "id": "three_act.v0",
+ "name": "Three-Act (Field)",
+ "origin": "Field 1979; Aristotelian substrate",
+ "philosophy": "conflict-driven, reversal-centred",
+ "slots": [
+  {
+   "beat_type": "STASIS",
+   "window": [
+    0.0,
+    0.1
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "INCITING",
+   "window": [
+    0.08,
+    0.15
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "protagonist arc enters motion",
+   "repeat": false
+  },
+  {
+   "beat_type": "ESCALATION",
+   "window": [
+    0.15,
+    0.45
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": true
+  },
+  {
+   "beat_type": "MIDPOINT",
+   "window": [
+    0.45,
+    0.55
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "arc reverses or deepens",
+   "repeat": false
+  },
+  {
+   "beat_type": "CRISIS",
+   "window": [
+    0.7,
+    0.8
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "CLIMAX",
+   "window": [
+    0.8,
+    0.95
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "lie accepted or rejected",
+   "repeat": false
+  },
+  {
+   "beat_type": "RESOLUTION",
+   "window": [
+    0.9,
+    1.0
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  }
+ ],
+ "invariants": [
+  "midpoint_must_reverse",
+  "darkest_before_dawn"
+ ]
+}

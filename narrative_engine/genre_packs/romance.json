@@ -1,0 +1,26 @@
+{
+ "id": "romance",
+ "promise": "will they?",
+ "situation_filter": [
+  "polti.28.obstacles_to_love",
+  "polti.29.an_enemy_loved",
+  "polti.27.discovery_of_dishonor",
+  "polti.31.mistaken_jealousy",
+  "polti.33.erroneous_judgment",
+  "polti.34.remorse",
+  "polti.22.all_sacrificed_for_passion",
+  "polti.12.obtaining"
+ ],
+ "timing_modifiers": {
+  "MIDPOINT": [
+   0.45,
+   0.55
+  ]
+ },
+ "arc_expectations": "two interlocking arcs mandatory; both leads must transform or one flat/one change",
+ "tone_register": "intimate, longing, obstacle-driven",
+ "forbidden_moves": [
+  "third_act_breakup_without_repair_path",
+  "love_interest_as_prize"
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "id": "seven_point.v0",
+ "name": "Seven-Point Plot (Weiland)",
+ "origin": "Weiland",
+ "philosophy": "lightweight reversal chain",
+ "slots": [
+  {
+   "beat_type": "STASIS",
+   "window": [
+    0.0,
+    0.1
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "hook",
+   "repeat": false
+  },
+  {
+   "beat_type": "INCITING",
+   "window": [
+    0.2,
+    0.25
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "plot turn 1",
+   "repeat": false
+  },
+  {
+   "beat_type": "COMPLICATION",
+   "window": [
+    0.3,
+    0.38
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "pinch 1",
+   "repeat": true
+  },
+  {
+   "beat_type": "MIDPOINT",
+   "window": [
+    0.45,
+    0.55
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "COMPLICATION",
+   "window": [
+    0.62,
+    0.7
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "pinch 2",
+   "repeat": true
+  },
+  {
+   "beat_type": "CRISIS",
+   "window": [
+    0.75,
+    0.8
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "plot turn 2",
+   "repeat": false
+  },
+  {
+   "beat_type": "RESOLUTION",
+   "window": [
+    0.9,
+    1.0
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  }
+ ],
+ "invariants": [
+  "pinches_apply_pressure",
+  "midpoint_reversal"
+ ]
+}

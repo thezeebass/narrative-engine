@@ -1,0 +1,27 @@
+{
+ "id": "thriller",
+ "promise": "outrun it",
+ "situation_filter": [
+  "polti.05.pursuit",
+  "polti.06.disaster",
+  "polti.03.crime_pursued_by_vengeance",
+  "polti.10.abduction",
+  "polti.11.the_enigma"
+ ],
+ "timing_modifiers": {
+  "MIDPOINT": [
+   0.5,
+   0.55
+  ],
+  "CLIMAX": [
+   0.85,
+   0.97
+  ]
+ },
+ "arc_expectations": "protagonist positive arc under pressure; antagonist negative arc welcome",
+ "tone_register": "tense, kinetic, information-hoarded",
+ "forbidden_moves": [
+  "comic_relief_at_climax",
+  "unearned_rescue"
+ ]
+}

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><title>The Writers' Room</title>
+<style>
+:root{--cork:#b59a76;--wood:#4a3524;--paper:#fdf6d8;--ink:#3a2f22;--thread:#c0392b;--gold:#d4a017;}
+*{box-sizing:border-box;margin:0}
+body{font-family:Georgia,serif;background:#1a120b url('assets/room_empty.jpg') center/cover no-repeat fixed;color:var(--ink);height:100vh;overflow:hidden}
+#top{display:flex;gap:8px;align-items:center;background:var(--wood);color:#f3e6c8;padding:8px 12px}
+#top h1{font-size:18px;letter-spacing:1px;margin-right:8px}
+button{font-family:inherit;cursor:pointer;background:#8a6a44;color:#fdf6d8;border:1px solid #241a10;border-radius:3px;padding:6px 12px}
+button:hover{background:#a5813f} button:disabled{opacity:.4}
+button.on{background:#d4a017;color:#241a10}
+#stage{font-size:13px;opacity:.85;min-width:110px}
+#main{display:flex;height:calc(100vh - 46px)}
+#boardWrap{flex:1;position:relative;overflow:hidden;background:transparent}
+#world{position:absolute;transform-origin:0 0}
+#strings{position:absolute;top:0;left:0;pointer-events:none}
+.card{position:absolute;width:170px;padding:10px 12px;font-size:12px;line-height:1.35;box-shadow:2px 4px 8px rgba(0,0,0,.5);border-radius:2px;transition:transform .15s;background:var(--paper);cursor:pointer;user-select:none}
+.card:hover{transform:scale(1.05) rotate(0)!important;z-index:6}
+.card.dragging{opacity:.85;z-index:9;box-shadow:6px 8px 18px rgba(0,0,0,.5)}
+.card.sel{outline:3px solid var(--gold)}
+.card.cut{opacity:.45;filter:grayscale(.6)}
+.promptmini{font-size:9px;color:#7a5a2e;font-style:italic;padding:2px 4px}
+#detail .imgcell{margin:6px 0}
+#detail .imgcell img{width:100%;border-radius:3px}
+#detail .cap{font-size:9.5px;opacity:.65;font-style:italic;margin-top:2px}
+.promptcard{background:#2e2314;border:1px dashed #8a6a44;border-radius:3px;padding:10px 12px;font-size:12px;color:#e8dcbb}
+.promptcard .lbl{color:#d4a017;font-size:10px;letter-spacing:1px}
+.cutchip{display:inline-block;font-size:9px;padding:1px 6px;border-radius:8px;margin-top:4px;color:#fdf6d8}
+.cutchip.in{background:#4a7c43}.cutchip.maybe{background:#8a6a44}.cutchip.out{background:#8a2e2e}
+.card .t{font-weight:bold;display:block;margin-bottom:3px}
+.card .s{font-size:10.5px;opacity:.75;font-style:italic}
+.card img{width:100%;border-radius:2px;margin-bottom:5px;display:block;min-height:60px;background:#e8dcbb}
+.seed{background:#f5e6a8;transform:rotate(-1deg);width:240px}
+.genre{background:#f7c9c0;transform:rotate(1.2deg)}
+.character{background:#cfe3f7;transform:rotate(-1.5deg)}
+.environment{background:#d7efd0;transform:rotate(1deg)}
+.reference{background:#f2d5ee;transform:rotate(-.8deg);width:190px}
+.scene{background:var(--paper);transform:rotate(-.6deg)}
+#panel{width:400px;background:rgba(28,20,12,.94);color:#eee0bd;overflow-y:auto;padding:14px;border-left:10px solid #4a3524;box-shadow:inset 0 0 0 2px #241a10}
+#panel h2{font-size:14px;text-transform:uppercase;letter-spacing:1px;margin:10px 0 8px;color:#d9b96c}
+.opt{background:#f4ead0;color:var(--ink);border-radius:3px;padding:10px;margin-bottom:10px;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.opt:hover{outline:2px solid #d9b96c}
+.opt .t{font-weight:bold;font-size:13px}.opt .src{font-size:10.5px;color:#7a5a2e;font-style:italic;margin:2px 0 6px}
+.opt ul{margin:4px 0 4px 16px;font-size:11.5px}.opt .ex{font-size:11.5px;font-style:italic;border-top:1px dashed #b8a67e;margin-top:6px;padding-top:5px}
+.note{background:#fdf6d8;color:var(--ink);font-size:11.5px;padding:10px;margin-bottom:8px;transform:rotate(-.8deg);box-shadow:1px 2px 4px rgba(0,0,0,.3);border-top:2px solid var(--thread)}
+.note.info{border-top-color:var(--gold)}
+#log{font-size:10.5px;opacity:.7;font-family:monospace;margin-top:8px}
+#sheet{white-space:pre-wrap;font-size:11px;color:#f3e6c8}
+.zoomrow{display:flex;gap:4px;align-items:center;font-size:12px}
+/* entry stage */
+#entry{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(14,9,5,.55);backdrop-filter:blur(2px)}
+#entryBox{width:min(760px,92vw);background:#f4ead0;padding:34px 38px;border-radius:4px;box-shadow:0 18px 60px rgba(0,0,0,.6);transform:rotate(-.4deg)}
+#entryBox h1{font-size:26px;margin-bottom:4px}
+#entryBox p.sub{font-style:italic;color:#7a5a2e;margin-bottom:18px;font-size:14px}
+#entry textarea{width:100%;height:190px;padding:12px;font-family:Georgia,serif;font-size:14px;line-height:1.5;border:1px solid #b8a67e;border-radius:3px;background:#fffcf0;resize:vertical}
+#entry .row{display:flex;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap}
+#entry input[type=text]{flex:1;min-width:200px;padding:9px;font-family:Georgia,serif;font-size:14px;border:1px solid #b8a67e;border-radius:3px;background:#fffcf0}
+.big{font-size:15px;padding:10px 20px}
+#entryTabs{display:flex;gap:6px;margin-bottom:12px}
+#entryTabs button{background:transparent;border:1px solid #b8a67e;color:#7a5a2e}
+#entryTabs button.on{background:#8a6a44;color:#fdf6d8}
+#fitWrap{background:#2e2314;border-radius:4px;padding:10px;margin:8px 0}
+#fitWrap select{background:#4a3524;color:#f3e6c8;border:1px solid #241a10;font-family:inherit;padding:3px}
+#fitHead{font-size:12px;color:#d9b96c;margin-bottom:6px;display:flex;justify-content:space-between}
+/* detail drawer */
+#detail{position:absolute;top:46px;right:0;width:400px;max-height:calc(100vh - 46px);overflow-y:auto;background:#f4ead0;color:var(--ink);z-index:15;padding:16px;box-shadow:-6px 0 24px rgba(0,0,0,.5);display:none}
+#detail h2{font-size:16px;margin-bottom:4px}
+#detail .tag{display:inline-block;background:#8a6a44;color:#fdf6d8;font-size:10px;padding:2px 7px;border-radius:8px;margin:2px 3px 2px 0}
+#detail .kv{font-size:12px;margin:6px 0}
+#detail .lbl{font-weight:bold;color:#7a5a2e}
+#detail img{width:100%;border-radius:3px;margin:8px 0}
+#detail .nb{font-size:11.5px;font-style:italic;background:#efe3c2;border-left:3px solid var(--thread);padding:6px 8px;margin:6px 0}
+#detail .ulink{font-size:11px;margin:3px 0;cursor:pointer;color:#8a2e2e;text-decoration:underline}
+/* theory browser */
+#theory{position:absolute;top:46px;left:0;width:460px;max-height:calc(100vh - 46px);overflow-y:auto;background:#2e2314;color:#eee0bd;z-index:14;padding:16px;box-shadow:6px 0 24px rgba(0,0,0,.5);display:none}
+#theory h2{color:#d9b96c;font-size:16px}
+#theory .meta{font-size:11px;opacity:.8;font-style:italic;margin:4px 0 10px}
+#theory .ov{font-size:12.5px;line-height:1.5;margin-bottom:10px}
+#theory .stage{background:#3a2c1d;border-radius:4px;padding:8px 10px;margin-bottom:8px}
+#theory .stage b{color:#d9b96c;font-size:12px}
+#theory .stage .win{float:right;font-size:10px;opacity:.7}
+#theory .stage .d{font-size:11.5px;margin-top:3px}
+#theory .stage .beats{font-size:11px;color:#9fd49f;margin-top:4px;font-style:italic}
+#theory select{background:#4a3524;color:#f3e6c8;border:1px solid #241a10;font-family:inherit;padding:4px;margin-bottom:10px;width:100%}
+</style>
+</head>
+<body>
+<div id="top">
+  <h1>The Writers' Room</h1>
+  <span id="stage"></span>
+  <button id="theoryBtn" onclick="toggleTheory()">Narrative theories</button>
+  <button id="connectBtn" onclick="toggleConnect()">Draw connection</button>
+  <span class="zoomrow">zoom
+    <button onclick="setTier(0)">Story</button><button onclick="setTier(1)">Act</button><button onclick="setTier(2)">Scene</button>
+  </span>
+  <button id="entryBtn" onclick="showEntry()">New story</button>
+  <button id="finishBtn" onclick="finishConf()" disabled>Pin up the beat sheet</button>
+</div>
+<div id="main">
+  <div id="boardWrap"><div id="world"><svg id="strings"></svg></div></div>
+  <div id="panel"><h2>The Room</h2><div id="opts">Pitch a seed, read a source, or load research.</div>
+  <h2>Editorial notes</h2><div id="notes"></div><div id="log"></div></div>
+</div>
+<div id="detail"></div>
+<div id="theory"></div>
+
+<div id="entry">
+ <div id="entryBox">
+  <h1>The Writers' Room</h1>
+  <p class="sub">Bring the thing that haunts you. The room will read it, map it, and walk beside you.</p>
+  <div id="entryTabs">
+    <button id="tabAdapt" class="on" onclick="entryMode('adapt')">Adapt a text</button>
+    <button id="tabSeed" onclick="entryMode('seed')">Pitch an original seed</button>
+    <button id="tabLoad" onclick="entryMode('load')">Load research JSON</button>
+  </div>
+  <div id="adaptPane">
+    <textarea id="srcText" placeholder="Paste your novel, chapter, or treatment here…"></textarea>
+    <div class="row">
+      <input id="srcTitle" type="text" placeholder="Title (e.g. Your Novel — Your Name)">
+      <button class="big" onclick="startRead()">Read the source</button>
+    </div>
+  </div>
+  <div id="seedPane" style="display:none">
+    <textarea id="seed" style="height:120px" placeholder="A dockworker finds a ledger in a sunken ship…"></textarea>
+    <div class="row"><button class="big" onclick="startConf()">Break the story</button></div>
+  </div>
+  <div id="loadPane" style="display:none">
+    <input type="file" accept=".json" onchange="loadReportFile(this)">
+    <p class="sub" style="margin-top:8px">Load a research report (e.g. <code>report.json</code>) — the pinboard auto-fills with characters, locations, imagery and the type-fit.</p>
+  </div>
+ </div>
+</div>
+
+<script>
+let sid=null,rid=null,scale=.55,tx=40,ty=30,tier=0,lastState=null,lastReport=null,fitSkel=null;
+let connectMode=false,connectFrom=null,pendingMoves={},panelRestore=null;
+const SKELS=["three_act.v0","save_the_cat.v0","hero_journey.v0","story_circle.v0","kishotenketsu.v0","truby_7key.v0","seven_point.v0"];
+const world=document.getElementById('world'),svg=document.getElementById('strings');
+function applyView(){world.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`}
+document.getElementById('boardWrap').addEventListener('wheel',e=>{e.preventDefault();
+  scale=Math.min(2.2,Math.max(.3,scale*(e.deltaY<0?1.1:0.9)));applyView()});
+let drag=null;
+document.getElementById('boardWrap').addEventListener('mousedown',e=>{
+  const card=e.target.closest('.card');
+  if(card){e.preventDefault();drag={kind:'card',card,moved:false,sx:e.clientX,sy:e.clientY,
+    ox:parseInt(card.style.left),oy:parseInt(card.style.top)};card.classList.add('dragging');return}
+  drag={kind:'pan',x:e.clientX-tx,y:e.clientY-ty}});
+window.addEventListener('mousemove',e=>{if(!drag)return;
+  if(drag.kind==='pan'){tx=e.clientX-drag.x;ty=e.clientY-drag.y;applyView();return}
+  const dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
+  if(!drag.moved&&Math.hypot(dx,dy)>4)drag.moved=true;
+  if(drag.moved){drag.card.style.left=(drag.ox+dx)+'px';drag.card.style.top=(drag.oy+dy)+'px'}});
+window.addEventListener('mouseup',e=>{if(!drag)return;
+  if(drag.kind==='card'){const c=drag.card;c.classList.remove('dragging');
+    if(drag.moved){pendingMoves[c.id.replace('card_','')]=[parseInt(c.style.left),parseInt(c.style.top)];
+      flushEdits();}
+    else if(connectMode){handleConnect(c.id.replace('card_',''))}
+    else openDetail(c.id.replace('card_',''));}
+  drag=null});
+async function flushEdits(){
+  if(!rid||rid==='loaded'&&!lastReport)return;
+  const moves=Object.assign({},pendingMoves);pendingMoves={};
+  const r=await api('/api/edit',{rid,edit:{moves}});
+  if(r.report){lastReport=r.report;afterEdit(r)}
+}
+async function afterEdit(r){
+  renderBoard(r.board);
+  document.getElementById('notes').innerHTML=(r.notes||[]).map(n=>`<div class="note">${esc(n)}</div>`).join('')
+    +(lastReport.adaptation_notes||[]).map(n=>`<div class="note info">${esc(n)}</div>`).join('');
+  if(document.getElementById('fitBox'))drawFit();
+}
+function handleConnect(cid){
+  const el=document.getElementById('card_'+cid);
+  if(!connectFrom){connectFrom=cid;el.classList.add('sel');return}
+  document.getElementById('card_'+connectFrom)?.classList.remove('sel');
+  if(connectFrom!==cid){api('/api/edit',{rid,edit:{links_add:[[connectFrom,cid,'causal']]}}).then(r=>{
+    if(r.report){lastReport=r.report;afterEdit(r)}})}
+  connectFrom=null;
+}
+function toggleConnect(){connectMode=!connectMode;connectFrom=null;
+  document.getElementById('connectBtn').classList.toggle('on',connectMode);
+  document.getElementById('stage').textContent=connectMode?'click two cards to string them':'';
+  document.querySelectorAll('.card.sel').forEach(c=>c.classList.remove('sel'))}
+function setTier(t){tier=t;scale=[.5,.85,1.5][t];tx=40;ty=30;applyView()}
+function showEntry(){document.getElementById('entry').style.display='flex'}
+function hideEntry(){document.getElementById('entry').style.display='none'}
+function entryMode(m){
+  ['adapt','seed','load'].forEach(k=>{
+    document.getElementById(k+'Pane').style.display=m===k?'block':'none';
+    document.getElementById('tab'+k[0].toUpperCase()+k.slice(1)).classList.toggle('on',m===k)});
+}
+applyView();
+window.addEventListener('load', async () => {
+  try {
+    const r = await fetch('/api/last');
+    if (r.ok) {
+      const d = await r.json();
+      if (d.report && d.report.scenes && d.report.scenes.length) {
+        lastReport = d.report; rid = d.rid;
+        hideEntry();
+        renderBoard(layoutResearchBoard(d.report));
+        panelResearch(d.report);
+        document.getElementById('stage').textContent =
+          `board loaded: ${(d.report.scenes||[]).length} scenes`;
+      }
+    }
+  } catch (e) { /* no server session yet */ }
+});
+async function api(path,data){const r=await fetch(path,{method:data?'POST':'GET',
+  headers:{'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});
+  return r.json()}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+const IMG_JUNK=new Set(['they','them','the','unnamed','unspecified','scene','night','day','inside','outside','room','here','there','unknown','none','']);
+function sigWords(q){return q.split(/[\s,]+/).map(w=>w.toLowerCase()).filter(w=>w.length>3&&!IMG_JUNK.has(w))}
+async function commonsSmart(q,w=640){
+  // a result only counts if its FILE TITLE shares a significant word with the query
+  try{
+    const u='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(q)+'&gsrnamespace=6&gsrlimit=3&prop=imageinfo&iiprop=url&iiurlwidth='+w+'&format=json&origin=*';
+    const d=await (await fetch(u)).json();
+    const pages=Object.values(d.query?.pages||{});
+    const sig=sigWords(q);
+    for(const p of pages){
+      const title=(p.title||'').toLowerCase();
+      if(sig.some(t=>title.includes(t))){
+        const ii=p.imageinfo?.[0];
+        if(ii?.thumburl||ii?.url) return {url:ii.thumburl||ii.url, title:p.title};
+      }
+    }
+    return null;
+  }catch(e){return null}
+}
+
+function renderBoard(board){
+  world.querySelectorAll('.card').forEach(e=>e.remove());
+  const W=document.getElementById('boardWrap');
+  svg.setAttribute('width',W.clientWidth*3);svg.setAttribute('height',W.clientHeight*3);
+  const pos={};
+  (board.cards||[]).forEach(c=>{
+    pos[c.id]={x:c.x+85,y:c.y+40};
+    const el=document.createElement('div');el.className='card '+c.kind;
+    el.style.left=c.x+'px';el.style.top=c.y+'px';el.id='card_'+c.id;
+    let img=c.img_query?`<div class="imghold" data-q="${esc(c.img_query)}" style="min-height:60px;background:#e8dcbb;border-radius:2px;margin-bottom:5px"></div>`:'';
+    const chip=c.cut?`<span class="cutchip ${c.cut}">${{in:'✓ in',maybe:'~ maybe',out:'✗ out'}[c.cut]}</span>`:'';
+    if(c.cut==='out')el.classList.add('cut');
+    el.innerHTML=img+`<span class="t">${esc(c.title)}</span><span class="s">${esc(c.sub||'')}</span>${chip}`;
+    world.appendChild(el);
+    if(c.img_query)commonsSmart(c.img_query,300).then(g=>{const hd=el.querySelector('.imghold');
+      if(!hd)return;
+      if(g)hd.innerHTML=`<img src="${g.url}" alt="">`;
+      else hd.innerHTML=`<div class="promptmini">\u{1F5BC} ${esc(c.img_query)}</div>`;});
+  });
+  let lines='';
+  (board.links||[]).forEach(l=>{const a=pos[l.from],b=pos[l.to];if(!a||!b)return;
+    const col=l.kind==='chekhov'?'#d4a017':l.kind==='mirror'?'#7f8c8d':l.kind==='custom'?'#8e44ad':'#c0392b';
+    const dash=(l.kind==='causal'||l.kind==='custom')?'':'stroke-dasharray="6 4"';
+    lines+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${col}" stroke-width="2" ${dash}/>`;
+    lines+=`<circle cx="${(a.x+b.x)/2}" cy="${(a.y+b.y)/2}" r="4" fill="${col}"/>`});
+  svg.innerHTML=lines;
+}
+
+/* ---------- detail drawer ---------- */
+const CUTL={in:'✓ in the film',maybe:'~ under consideration',out:'✗ cut'};
+async function selectScene(id,state){
+  const r=await api('/api/select',{rid,scene_id:id,state});
+  if(r.report){lastReport=r.report;
+    renderBoard(layoutResearchBoard(r.report));
+    document.getElementById('notes').innerHTML=(r.notes||[]).map(n=>`<div class="note info">${esc(n)}</div>`).join('');
+    document.getElementById('stage').textContent=`the cut: ${r.stats.scenes_kept} scenes ≈ ${r.stats.estimated_minutes} min (${r.stats.pace})`;
+    openDetail(document.getElementById('detail').dataset.cid||'');
+  }
+}
+async function runNeed(){
+  const need={cast:document.getElementById('needCast').value,
+    slot:document.getElementById('needSlot').value,
+    region:JSON.parse(document.getElementById('needRegion').value),
+    role:document.getElementById('needRole').value};
+  const out=document.getElementById('needOut');
+  out.innerHTML='<i>searching the inventory…</i>';
+  const r=await api('/api/recommend',{rid,need});
+  out.innerHTML=(r.candidates||[]).map(c=>`
+    <div class="opt" onclick="openDetail('scene::${c.index}')">
+      <div class="t">${esc(c.title||c.id)} <span style="float:right;color:#7a5a2e">@${(+c.pos).toFixed(2)}</span></div>
+      <div class="src">${esc(c.reason)}</div></div>`).join('')||'<i>no candidates — loosen the need</i>';
+}
+function openDetail(cid){
+  document.getElementById('detail').dataset.cid=cid;
+  const d=document.getElementById('detail');
+  let html='';
+  if(cid.startsWith('scene::')){
+    const i=+cid.split('::')[1],s=(lastReport?.scenes||[])[i];if(!s)return;
+    const st=(lastReport?.cut?.states||{})[s.id]||'maybe';
+    const allSc=lastReport?.scenes||[];
+    const prev=allSc[i-1],next=allSc[i+1];
+    const charged=(s.props||[]).filter(p=>p.kind==='charged'),dress=(s.props||[]).filter(p=>p.kind!=='charged');
+    const fit=lastReport?.skeleton_fit||{};
+    const reads=Object.entries(fit).map(([sk,f])=>{
+      const w=(f.windows||[]).find(w=>s.pos>=w[1]-.01&&s.pos<=w[2]+.01);
+      return w?`${sk.split('.')[0]}: <b>${w[0]}</b>`:null;}).filter(Boolean).join(' · ')
+      ||'in the gaps of every method — a break, or your move';
+    const ROLE_X={conflict:'two wills collide; the scene turns on who yields',
+      reveal:'information lands that changes what the audience knows',
+      turn:'the situation reverses; before and after differ',
+      bond:'relationship deepens — alliance or trust forms',
+      exposition:'the board is set; context and stakes established',
+      action:'physical stakes; bodies in motion',
+      aftermath:'the cost is counted; consequences register'};
+    const qRaw=[`${s.location?.specific||''} ${s.location?.geo||''}`.trim(),
+                ...(charged.map(p=>p.name))].map(q=>q.trim());
+    const uniqQ=[...new Set(qRaw)].filter(q=>sigWords(q).length>0).slice(0,3);
+    html=`<h2>${esc(s.title||('Scene '+(i+1)))}</h2>
+      <div><span class="tag">${esc(s.function||'?')}</span><span class="tag">@${(+s.pos).toFixed(2)}</span>
+        ${s.dramatic_role?`<span class="tag">${esc(s.dramatic_role)}</span>`:''}
+        <span class="tag" style="background:${st==='in'?'#4a7c43':st==='out'?'#8a2e2e':'#8a6a44'}">${CUTL[st]}</span></div>
+      <div class="kv" style="margin-top:8px">${esc(s.summary||'')}</div>
+      <div class="kv"><span class="lbl">Reel:</span> ${esc(s.chapter_title||'')} <span style="opacity:.6">(${esc(s.locator||'')})</span>
+        ${prev?` &nbsp;<a class="ulink" onclick="openDetail('scene::${i-1}')">\u2190 ${esc((prev.title||'').slice(0,28))}</a>`:''}
+        ${next?` &nbsp;<a class="ulink" onclick="openDetail('scene::${i+1}')">${esc((next.title||'').slice(0,28))} \u2192</a>`:''}</div>
+      ${s.location&&(s.location.specific||s.location.geo)?`<div class="kv"><span class="lbl">Where:</span> ${esc(s.location.specific||'')} ${s.location.geo?`<span style="opacity:.6">— ${esc(s.location.geo)}</span>`:''}</div>`:''}
+      ${(s.characters||[]).length?`<div class="kv"><span class="lbl">Call sheet:</span> ${(s.characters||[]).map(c=>`<span class="tag" style="background:${c.presence==='on-page'?'#4a7c43':'#7a6a54'}">${esc(c.name)}${c.presence==='mentioned'?' (ref)':''}</span>`).join(' ')}</div>`:''}
+      ${charged.length?`<div class="kv"><span class="lbl">\u26A1 Charged props:</span> ${charged.map(p=>esc(p.name)).join(', ')}</div>`:''}
+      ${dress.length?`<div class="kv" style="opacity:.75"><span class="lbl">Dressing:</span> ${dress.map(p=>esc(p.name)).join(', ')}</div>`:''}
+      <div class="kv"><span class="lbl">Action beats:</span> ${(s.actions||[]).length?(s.actions||[]).map(esc).join(' \u2192 '):'<i>not annotated</i>'}</div>
+      <div class="kv"><span class="lbl">Key exchanges:</span><br>${(s.dialogue||[]).length
+        ?(s.dialogue||[]).map(q=>`<i>\u201C${esc(q.line)}\u201D</i> \u2014 ${esc(q.who)}`).join('<br>')
+        :'<i>no direct quotes \u2014 narration-dominated scene</i>'}</div>
+      <div class="kv"><span class="lbl">Dramatic role:</span> ${esc(s.dramatic_role||'unassigned')}
+        ${s.dramatic_role?` \u2014 ${ROLE_X[s.dramatic_role]||''}`:' <i>(enrichment pending)</i>'}</div>
+      <div class="kv"><span class="lbl">Reads as:</span> ${reads}</div>
+      <div class="kv"><span class="lbl">Reference imagery:</span></div>
+      <div id="detImgs"></div>
+      <div class="row" style="margin-top:10px">
+        <button onclick="selectScene('${s.id}','in')">\u2713 In</button>
+        <button onclick="selectScene('${s.id}','maybe')">~ Maybe</button>
+        <button onclick="selectScene('${s.id}','out')">\u2717 Out</button></div>
+      <div class="nb">The cut is the film: every selection re-runs pace, slot coverage, antagonist pressure, and prop integrity.</div>`;
+    (async()=>{
+      const box=document.getElementById('detImgs');if(!box)return;
+      if(!uniqQ.length){box.innerHTML='<div class="promptcard"><span class="lbl">IMAGE PROMPT</span><br>'+esc(s.title||'scene')+' — '+(s.location?.specific||'key location')+'</div>';return;}
+      for(const q of uniqQ){
+        const cell=document.createElement('div');cell.className='imgcell';box.appendChild(cell);
+        const got=await commonsSmart(q,640);
+        cell.innerHTML=got?`<img src="${got.url}"><div class="cap">${esc(got.title)}</div>`
+                          :`<div class="promptcard"><span class="lbl">IMAGE PROMPT</span><br>${esc(q)}</div>`;
+      }
+    })();
+  }
+  else if(cid.startsWith('beat::')){
+    const i=+cid.split('::')[1],b=(lastReport?.beats||[])[i];if(!b)return;
+    const win=Object.entries(lastReport?.skeleton_fit||{}).map(([s,f])=>{
+      const w=f.windows.find(w=>b.pos>=w[1]-.01&&b.pos<=w[2]+.01);
+      return w?`${s.split('.')[0]}: <b>${w[0]}</b>`:null}).filter(Boolean).join(' · ');
+    const links=(lastReport?.board_state?.user_links||[]).filter(l=>l[0]===cid||l[1]===cid);
+    html=`<h2>Beat ${i+1}</h2>
+      <div><span class="tag">${esc(b.slot_guess||'?')}</span><span class="tag">@${(+b.pos).toFixed(2)}</span>
+        ${(b.cast||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join('')}</div>
+      <div class="kv"><span class="lbl">What happens:</span> ${esc(b.summary)}</div>
+      <div class="kv"><span class="lbl">Source:</span> ${esc(b.locator||'—')}</div>
+      <div class="kv"><span class="lbl">Reads as:</span> ${esc(win||'outside every theory’s windows (a break)')}</div>
+      <div class="kv"><span class="lbl">Re-slot:</span> <select onchange="reSlot(${i},this.value)">
+        ${["STASIS","INCITING","ESCALATION","MIDPOINT","COMPLICATION","CRISIS","CLIMAX","RESOLUTION","TWIST"].map(s=>`<option ${s===b.slot_guess?'selected':''}>${s}</option>`).join('')}</select></div>
+      ${links.length?`<div class="kv"><span class="lbl">Your strings:</span>${links.map(l=>
+        `<div class="ulink" onclick="delLink('${l[0]}','${l[1]}')">✕ ${esc(l[0])} → ${esc(l[1])} (${esc(l[2])})</div>`).join('')}</div>`:''}
+      <div class="nb">Drag this card to rearrange the board. Use “Draw connection” to assert that one beat causes another — the theories re-read the story from your strings.</div>`;
+  } else if(cid.startsWith('char::')){
+    const c=(lastReport?.characters||[]).find(x=>('char::'+x.name)===cid);if(!c)return;
+    html=`<h2>${esc(c.name)}</h2>
+      <div><span class="tag">Vogler: ${esc(c.vogler)}</span><span class="tag">Pearson: ${esc(c.pearson)}</span>
+      <span class="tag">${esc(c.arc_type)} arc</span></div>
+      <div class="kv" style="margin-top:8px">${esc(c.hypothesis||'')}</div>
+      ${c.want_hint?`<div class="kv"><span class="lbl">Wants:</span> ${esc(c.want_hint)}</div>`:''}
+      ${c.lie_hint?`<div class="kv"><span class="lbl">Lie:</span> “${esc(c.lie_hint)}”</div>`:''}`;
+  } else if(cid.startsWith('loc::')||cid.startsWith('ref::')){
+    const arr=cid.startsWith('loc::')?(lastReport?.locations||[]):(lastReport?.cultural_refs||[]);
+    const it=arr.find(x=>((cid.startsWith('loc::')?'loc::':'ref::')+(x.name||x.term))===cid);if(!it)return;
+    html=`<h2>${esc(it.name||it.term)}</h2>
+      <div class="kv">${esc(it.kind||it.why||'')}</div>
+      ${it.why&&it.kind?`<div class="kv">${esc(it.why)}</div>`:''}
+      <div id="detImg" style="min-height:120px;background:#e8dcbb;border-radius:3px"></div>
+      <div class="kv" style="font-size:10.5px;opacity:.7">public image: ${esc(it.image_query||'')}</div>`;
+    if(it.image_query)commons(it.image_query,600).then(u=>{if(u)document.getElementById('detImg').innerHTML=`<img src="${u}">`});
+  } else {
+    const c=(lastReport?{source:{},genres:[]}:{});html=`<h2>${esc(cid)}</h2><div class="kv">Pinboard element.</div>`;
+  }
+  html+=`<div class="row" style="margin-top:12px"><button onclick="closeDetail()">← back to the board</button></div>`;
+  d.innerHTML=html;d.style.display='block';
+  if(!panelRestore)panelRestore=document.getElementById('panel').innerHTML;
+  document.getElementById('panel').style.display='none';
+}
+function closeDetail(){document.getElementById('detail').style.display='none';
+  document.getElementById('panel').style.display='block';
+  if(panelRestore){document.getElementById('panel').innerHTML=panelRestore;panelRestore=null;
+    if(lastReport&&document.getElementById('fitBox'))drawFit()}}
+async function reSlot(i,val){
+  const r=await api('/api/edit',{rid,edit:{beat_updates:{[i]:{slot_guess:val}}}});
+  if(r.report){lastReport=r.report;afterEdit(r);openDetail('beat::'+i)}
+}
+async function delLink(a,b){
+  const r=await api('/api/edit',{rid,edit:{links_del:[[a,b]]}});
+  if(r.report){lastReport=r.report;afterEdit(r);openDetail(a.startsWith('beat::')?a:b)}
+}
+
+/* ---------- theory browser ---------- */
+let theoryOpen=false;
+function toggleTheory(){theoryOpen=!theoryOpen;
+  document.getElementById('theory').style.display=theoryOpen?'block':'none';
+  document.getElementById('theoryBtn').classList.toggle('on',theoryOpen);
+  if(theoryOpen)showTheory(fitSkel&&SKELS.includes(fitSkel)?fitSkel:'three_act.v0')}
+async function showTheory(id){
+  const t=await api('/api/theory?id='+id);
+  const beats=lastReport?.beats||[];
+  const stageHtml=(t.slots||[]).map(s=>{
+    const mine=beats.filter(b=>b.pos>=s.window[0]-.01&&b.pos<=s.window[1]+.01);
+    return `<div class="stage"><span class="win">${Math.round(s.window[0]*100)}–${Math.round(s.window[1]*100)}%</span>
+      <b>${esc(s.beat_type)}</b>${s.arc_coupling?` <span style="font-size:10px;color:#c0392b">⚑ ${esc(s.arc_coupling)}</span>`:''}
+      <div class="d">${esc(s.desc||'')}</div>
+      ${mine.length?`<div class="beats">your story: ${mine.map(b=>`@${(+b.pos).toFixed(2)} ${esc(b.summary.slice(0,60))}`).join(' · ')}</div>`:'<div class="beats" style="color:#8a6a44">no source beats land here</div>'}</div>`}).join('');
+  document.getElementById('theory').innerHTML=`
+    <select onchange="showTheory(this.value)">${SKELS.map(s=>`<option value="${s}" ${s===id?'selected':''}>${s}</option>`).join('')}</select>
+    <h2>${esc(t.name||id)}</h2>
+    <div class="meta">${esc(t.origin||'')} — ${esc(t.philosophy||'')}</div>
+    <div class="ov">${esc(t.overview||'')}</div>
+    ${t.key_texts?`<div class="meta">Key texts: ${t.key_texts.map(esc).join(' · ')}</div>`:''}
+    <div id="theoryFit"></div>${stageHtml}
+    <div style="margin-top:8px"><button onclick="toggleTheory()">Close</button></div>`;
+  if(lastReport&&lastReport.skeleton_fit&&lastReport.skeleton_fit[id]){
+    document.getElementById('theoryFit').innerHTML=fitSVG(lastReport.skeleton_fit,id)}
+}
+
+/* ---------- fit chart ---------- */
+function fitSVG(fit,sid){
+  const f=fit[sid];if(!f)return '<i>no fit data</i>';
+  const W=340,H=64,x=p=>8+p*(W-16);
+  let s=`<svg width="${W}" height="${H}" style="background:#3a2c1d;border-radius:3px">`;
+  f.windows.forEach(w=>{s+=`<rect x="${x(w[1])}" y="8" width="${Math.max(2,x(w[2])-x(w[1]))}" height="12" fill="#8a6a44" rx="2"/>`});
+  const canon=lastReport?.scenes?.length?lastReport.scenes:(lastReport?.beats||[]);
+  const pre=lastReport?.scenes?.length?'scene::':'beat::';
+  canon.forEach((b,i)=>{
+    const slot=b.function||b.slot_guess;
+    const inWin=f.windows.some(w=>b.pos>=w[1]-.01&&b.pos<=w[2]+.01);
+    const typed=inWin&&f.windows.some(w=>b.pos>=w[1]-.01&&b.pos<=w[2]+.01&&w[0]===slot);
+    s+=`<circle cx="${x(b.pos)}" cy="40" r="4.5" fill="${typed?'#7fc97f':inWin?'#d4a017':'#c0392b'}" style="cursor:pointer" onclick="openDetail('${pre}${i}')"><title>${esc((b.summary||'').slice(0,70))} — ${slot}</title></circle>`});
+  s+='</svg>';
+  return `<div id="fitHead"><span>${sid}</span><span>conformity ${(f.conformity*100)|0}% · typed ${(f.typed_match*100)|0}% · breaks ${f.breaks_type.length}</span></div>`+s;
+}
+function drawFit(){const b=document.getElementById('fitBox');if(b)b.innerHTML=fitSVG(lastReport.skeleton_fit,fitSkel)}
+
+/* ---------- research flow ---------- */
+function layoutResearchBoard(rep){
+  const cards=[],links=[];let y=60;
+  cards.push({id:'source',kind:'seed',tier:0,x:60,y,title:(rep.source&&rep.source.title)||'source',
+    sub:`${rep.source?rep.source.chapters:'?'} chapters · ${(rep.source&&rep.source.words)||'?'} words`});y+=110;
+  (rep.genres||[]).slice(0,3).forEach((g,i)=>{cards.push({id:'genre'+i,kind:'genre',tier:0,x:60,y,title:(g.id||'?').toUpperCase(),sub:g.fit||''});y+=90});
+  (rep.characters||[]).forEach(c=>{cards.push({id:'char::'+c.name,kind:'character',tier:0,x:60,y,title:c.name,sub:`${c.vogler||'?'} · ${c.arc_type||'?'} arc`});y+=90});
+  let iy=60;
+  (rep.locations||[]).slice(0,6).forEach(l=>{cards.push({id:'loc::'+l.name,kind:'environment',tier:0,x:300,y:iy,title:l.name,sub:l.kind||'',img_query:l.image_query||l.name});iy+=120});
+  (rep.cultural_refs||[]).slice(0,6).forEach((r,i)=>{cards.push({id:'ref::'+(r.term||i),kind:'reference',tier:0,x:520,y:60+i*130,title:r.term,sub:(r.why||'').slice(0,80),img_query:r.image_query||''})});
+  let bx=560,prev=null;
+  const canon=rep.scenes?.length?rep.scenes:(rep.beats||[]);
+  const pre=rep.scenes?.length?'scene::':'beat::';
+  const cutst=rep.cut?.states||{};
+  canon.forEach((b,i)=>{const row=Math.floor(i/6),col=i%6,cid=pre+i;
+    const isSc=!!rep.scenes?.length;
+    const card={id:cid,kind:'scene',tier:1,x:bx+col*190,y:60+row*130,
+      title:isSc?(b.title||(b.summary||'').slice(0,48)):(b.summary||'').slice(0,64),
+      sub:isSc?`${b.function||'?'} @${(+b.pos).toFixed(2)} · ${b.location?.specific||b.locator||''}`:`${b.slot_guess} @${(+b.pos).toFixed(2)} · ${b.locator||''}`};
+    if(isSc&&cutst[b.id])card.cut=cutst[b.id];
+    cards.push(card);
+    if(prev)links.push({from:prev,to:cid,kind:'causal'});prev=cid;});
+  const bs=rep.board_state||{};
+  (bs.moves?Object.entries(bs.moves):[]).forEach(([cid,xy])=>{const c=cards.find(c=>c.id===cid);if(c){c.x=xy[0];c.y=xy[1]}});
+  (bs.user_links||[]).forEach(([a,b,t])=>links.push({from:a,to:b,kind:t||'custom'}));
+  return {cards,links};
+}
+function panelResearch(rep){
+  const skels=Object.keys(rep.skeleton_fit||{});
+  fitSkel=rep.recommended_skeleton||skels[0];
+  const fb=(rep.analyzer||'').includes('FALLBACK')||(rep.llm&&rep.llm.status==='fallback');
+  document.getElementById('panel').innerHTML=`<h2>Research</h2>
+    ${fb?`<div style="background:#8a2e2e;color:#fdf6d8;padding:8px 10px;border-radius:3px;font-size:12px;margin-bottom:8px">⚠ <b>LLM not engaged</b> — this is keyword-grade fallback analysis. Set NARRATIVE_ENGINE_LLM_KEY (and optionally NARRATIVE_ENGINE_LLM_MODEL) in the server window, restart, and re-read.</div>`:''}
+    <div style="font-size:12px;line-height:1.5">
+    <b>${esc(rep.source?rep.source.title:'')}</b> — ${rep.source?rep.source.chapters:'?'} chapters · ${(rep.source&&rep.source.words)||'?'} words<br>
+    <i>${esc(rep.logline||'')}</i><br>
+    <b>Genre read:</b> ${(rep.genres||[]).map(g=>esc(g.id)).join(', ')}<br>
+    <b>Archetype map:</b> ${(rep.characters||[]).map(c=>esc(c.name)+' ('+esc(c.vogler||'?')+'/'+esc(c.arc_type||'?')+')').join('; ')||'—'}<br>
+    <b>World:</b> ${(rep.locations||[]).map(l=>esc(l.name)).join('; ')||'—'}</div>
+    <h2>Type-fit</h2><div id="fitWrap"><select onchange="fitSkel=this.value;drawFit()">
+      ${skels.map(s=>`<option ${s===fitSkel?'selected':''}>${s}</option>`).join('')}</select>
+      <div id="fitBox"></div></div>
+    <h2>The Need</h2>
+    <div style="font-size:11.5px">What does the cut need right now?</div>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;margin:6px 0">
+      <input id="needCast" list="charList" placeholder="character" style="flex:1;min-width:90px;padding:5px">
+      <datalist id="charList">${(rep.characters||[]).map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist>
+      <select id="needSlot" style="padding:5px">
+        <option value="">any slot</option>
+        ${["STASIS","INCITING","ESCALATION","MIDPOINT","COMPLICATION","CRISIS","CLIMAX","RESOLUTION"].map(s=>`<option>${s}</option>`).join('')}
+      </select>
+      <select id="needRegion" style="padding:5px">
+        <option value="[0,1]">whole film</option><option value="[0,0.25]">act 1</option>
+        <option value="[0.25,0.55]">act 2a</option><option value="[0.45,0.75]">act 2b</option>
+        <option value="[0.7,1]">act 3</option>
+      </select>
+      <select id="needRole" style="padding:5px">
+        <option value="">any role</option>
+        ${["conflict","reveal","turn","bond","exposition","action","aftermath"].map(s=>`<option>${s}</option>`).join('')}
+      </select>
+      <button onclick="runNeed()">Find scenes</button>
+    </div>
+    <div id="needOut"></div>
+    <h2>Editorial notes</h2><div id="notes">${(rep.adaptation_notes||[]).map(n=>`<div class="note info">${esc(n)}</div>`).join('')}</div>
+    <h2>Guide</h2><div style="font-size:11px;opacity:.75">Click a card for detail · drag to rearrange · “Draw connection” asserts causality — the theories re-read your story from the strings.</div>
+    <div id="log"></div>`;
+  drawFit();
+}
+async function startRead(){
+  const text=document.getElementById('srcText').value.trim();if(!text){alert('Paste a text first');return}
+  hideEntry();
+  document.getElementById('panel').innerHTML='<h2>The Room</h2><div id="opts"><i>Reading the source — semantic event extraction, chapter by chapter…</i></div><h2>Editorial notes</h2><div id="notes"></div><div id="log"></div>';
+  const r=await api('/api/read',{text,title:document.getElementById('srcTitle').value.trim()});
+  rid=r.rid;lastReport=r.report;
+  renderBoard(r.board);panelResearch(r.report);
+  document.getElementById('stage').textContent='research complete';
+}
+async function loadReportFile(inp){
+  const f=inp.files[0];if(!f)return;
+  const rep=JSON.parse(await f.text());
+  hideEntry();
+  lastReport=rep;rid='serverless';
+  if(rep.beats&&rep.source){renderBoard(layoutResearchBoard(rep));panelResearch(rep);
+    document.getElementById('stage').textContent='research loaded (static — edits need a server session)'}
+  else document.getElementById('opts').innerHTML='<i>Not a research report.</i>';
+}
+async function startAdapt(){
+  const r=await api('/api/start_adapt',{rid});sid=r.sid;render(r);
+}
+
+/* ---------- conference flow ---------- */
+async function startConf(){
+  const seed=document.getElementById('seed').value.trim();if(!seed)return;
+  hideEntry();
+  document.getElementById('opts').innerHTML='<i>Reading the seed…</i>';
+  lastState=await api('/api/start',{seed});sid=lastState.sid;render(lastState);
+}
+async function choose(i){
+  const opt=lastState.options[i];let payload=opt;
+  if(opt.kind==='custom'){const t=prompt('Describe the beat as you see it:');if(!t)return;
+    payload={kind:'custom',text:t}}
+  document.getElementById('opts').innerHTML='<i>The room considers…</i>';
+  lastState=await api('/api/choose',{sid,option:payload});render(lastState);
+}
+async function finishConf(){
+  const r=await api('/api/finish',{sid});
+  document.getElementById('panel').innerHTML='<h2>The Beat Sheet</h2><div id="sheet"></div>';
+  document.getElementById('sheet').textContent=r.beat_sheet;
+}
+function render(st){
+  if(!st)return;lastState=st;
+  document.getElementById('stage').textContent=st.stage==='review'?'ready to pin up':`stage: ${st.stage} · ${st.progress}`;
+  document.getElementById('finishBtn').disabled=st.stage!=='review';
+  renderBoard(st.board);
+  const o=document.getElementById('opts');if(!o)return;
+  if(st.stage==='review'){o.innerHTML='<i>The structure is complete. Pin up the beat sheet when ready.</i>'}
+  else o.innerHTML=(st.options||[]).map((op,i)=>`
+    <div class="opt" onclick="choose(${i})">
+      <div class="t">${esc(op.title)}</div><div class="src">${esc(op.source)}</div>
+      <ul>${(op.demands||[]).map(d=>`<li>needs: ${esc(d)}</li>`).join('')}
+          ${(op.enables||[]).map(d=>`<li>enables: ${esc(d)}</li>`).join('')}</ul>
+      <div class="ex">${esc(op.example)}</div></div>`).join('');
+  document.getElementById('notes').innerHTML=(st.notes||[]).map(n=>`<div class="note">${esc(n)}</div>`).join('');
+  document.getElementById('log').innerHTML=(st.log||[]).map(l=>esc(l)).join('<br>');
+}
+</script>
+</body>
+</html>

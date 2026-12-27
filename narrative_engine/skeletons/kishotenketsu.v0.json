@@ -1,0 +1,53 @@
+{
+ "id": "kishotenketsu.v0",
+ "name": "Kishotenketsu (起承転結)",
+ "origin": "Chinese classical; Japanese refinement",
+ "philosophy": "development + contrast; no-conflict legal; twist recontextualizes",
+ "slots": [
+  {
+   "beat_type": "STASIS",
+   "window": [
+    0.0,
+    0.25
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "DEVELOPMENT",
+   "window": [
+    0.25,
+    0.55
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "deepening without disruption",
+   "repeat": true
+  },
+  {
+   "beat_type": "TWIST",
+   "window": [
+    0.72,
+    0.82
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "world-model break",
+   "repeat": false
+  },
+  {
+   "beat_type": "RECONCILIATION",
+   "window": [
+    0.82,
+    1.0
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "new equilibrium integrating the twist",
+   "repeat": false
+  }
+ ],
+ "invariants": [
+  "no_early_disruption",
+  "twist_recontextualizes_prior_acts",
+  "reconciliation_not_conquest"
+ ]
+}

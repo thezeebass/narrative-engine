@@ -1,0 +1,13 @@
+{
+ "id": "video_game",
+ "name": "Video Game",
+ "containers": [],
+ "episodes": [
+  1,
+  1
+ ],
+ "episode_skeleton": "hero_journey.v0",
+ "branching": true,
+ "mission_beat_type": "THRESHOLD",
+ "notes": "branching causal graph: choice nodes diverge and must converge; missions are THRESHOLD beats"
+}

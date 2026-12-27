@@ -1,0 +1,12 @@
+{
+ "id": "film",
+ "name": "Feature Film",
+ "containers": [],
+ "episodes": [
+  1,
+  1
+ ],
+ "episode_skeleton": "three_act.v0",
+ "branching": false,
+ "notes": "single story unit; skeleton applies at feature scope"
+}

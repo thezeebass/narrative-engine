@@ -1,0 +1,143 @@
+{
+ "three_act.v0": {
+  "name": "Three-Act Structure",
+  "origin": "Syd Field, Screenplay (1979); Aristotelian substrate",
+  "key_texts": [
+   "Aristotle, Poetics",
+   "Syd Field, Screenplay",
+   "Robert McKee, Story"
+  ],
+  "overview": "The spine of Western screenwriting. Setup, Confrontation, Resolution — a stasis is disrupted, pressure escalates through a midpoint reversal, and the protagonist's defining choice resolves both plot and theme. Acts and scenes share the same rising-climax-falling shape (fractal).",
+  "philosophy": "conflict-driven, reversal-centred",
+  "stage_desc": {
+   "STASIS": "the ordinary world and its imbalance",
+   "INCITING": "the disruption that makes the old life impossible",
+   "ESCALATION": "rising pressure; every move breeds countermove",
+   "MIDPOINT": "reversal that raises stakes: false victory or false defeat",
+   "CRISIS": "the worst moment; all appears lost",
+   "CLIMAX": "the irreversible choice — theme is decided by action",
+   "RESOLUTION": "the new equilibrium; proof of change"
+  }
+ },
+ "save_the_cat.v0": {
+  "name": "Save the Cat",
+  "origin": "Blake Snyder (2005)",
+  "key_texts": [
+   "Blake Snyder, Save the Cat",
+   "Blake Snyder, Save the Cat Goes to the Movies"
+  ],
+  "overview": "The industry-dominant beat sheet: 15 beats at fixed page percentages. Its signature is symmetry — the Opening and Final Images mirror, proving transformation. Genre is a promise the beats must keep.",
+  "philosophy": "beat-sheet, audience-promise pacing",
+  "stage_desc": {
+   "STASIS": "Opening Image — a snapshot of the 'before'",
+   "SETUP": "the world, the want, the flaw",
+   "INCITING": "Catalyst — the inciting phone call",
+   "DEBATE": "the hero refuses or hesitates",
+   "THRESHOLD": "Break into Two — point of no return",
+   "B_STORY": "the relationship/mentor track that carries theme",
+   "FUN_GAMES": "the trailer moments — premise explored",
+   "MIDPOINT": "stakes raised: false victory or false defeat",
+   "ESCALATION": "Bad Guys Close In — pressure from without and within",
+   "ALL_IS_LOST": "the whiff of death",
+   "DARK_NIGHT": "Dark Night of the Soul — the night before the battle",
+   "BREAK_INTO_THREE": "the plan comes together",
+   "CLIMAX": "Finale — five-beat showdown: gather, execute, twist, defeat, resolution",
+   "RESOLUTION": "Final Image — mirrors the opening"
+  }
+ },
+ "hero_journey.v0": {
+  "name": "The Hero's Journey",
+  "origin": "Joseph Campbell (1949); Christopher Vogler (1992)",
+  "key_texts": [
+   "Campbell, The Hero with a Thousand Faces",
+   "Vogler, The Writer's Journey"
+  ],
+  "overview": "The monomyth: departure, initiation, return. Built on the ordinary/special world duality and a cast of archetypal functions (Mentor, Herald, Threshold Guardian, Shapeshifter, Shadow, Trickster). Transformation is the point — the hero returns with an elixir the community needs.",
+  "philosophy": "mythic transformation; ordinary/special world duality",
+  "stage_desc": {
+   "ORDINARY_WORLD": "the hero's home — the 'before'",
+   "CALL": "the summons to adventure",
+   "REFUSAL": "fear speaks; the lie resists change",
+   "MENTOR": "wisdom and the first tools",
+   "THRESHOLD": "crossing into the special world — no way back",
+   "ESCALATION": "Tests, Allies, Enemies",
+   "APPROACH": "the road to the inmost cave",
+   "ORDEAL": "death-and-rebirth of the old self",
+   "REWARD": "seizing the sword",
+   "RETURN": "the road back — pursued",
+   "CLIMAX": "Resurrection — the final ordeal",
+   "ELIXIR": "Return with the Elixir — the healing of the community"
+  }
+ },
+ "story_circle.v0": {
+  "name": "Story Circle",
+  "origin": "Dan Harmon (Channel 101)",
+  "key_texts": [
+   "Harmon's story circle essays",
+   "Kenn Adams, The Story Spine"
+  ],
+  "overview": "The minimal monomyth: You, Need, Go, Search, Find, Take, Return, Changed. Explicitly fractal — the same circle governs episode, scene, and beat. Causal by design ('because of that, because of that').",
+  "philosophy": "minimal cycle; explicitly fractal",
+  "stage_desc": {
+   "STASIS": "You — comfort zone",
+   "INCITING": "Need — something is wrong",
+   "THRESHOLD": "Go — crossing out",
+   "ESCALATION": "Search — adapt or die",
+   "MIDPOINT": "Find — the thing wanted",
+   "CRISIS": "Take — pay the price",
+   "RETURN": "Return — back to the familiar",
+   "RESOLUTION": "Changed — and so is the world"
+  }
+ },
+ "kishotenketsu.v0": {
+  "name": "Kishōtenketsu (起承転結)",
+  "origin": "Chinese classical; refined in Japan/Korea/Vietnam",
+  "key_texts": [
+   "classical Chinese four-part poetry",
+   "yonkoma manga tradition"
+  ],
+  "overview": "Introduction, Development, Twist, Reconciliation. Conflict is not the engine — development and contrast are. The twist (~75%) withholds a major element that recontextualizes everything before it. Structure defined by audience effect and pace, not plot events.",
+  "philosophy": "development + contrast; no-conflict legal; twist recontextualizes",
+  "stage_desc": {
+   "STASIS": "Ki (起) — introduction of world and relations",
+   "DEVELOPMENT": "Shō (承) — deepening, no disruption",
+   "TWIST": "Ten (転) — the turn: withheld element revealed",
+   "RECONCILIATION": "Ketsu (結) — a new equilibrium that integrates the twist"
+  }
+ },
+ "truby_7key.v0": {
+  "name": "Seven Key Steps (Truby)",
+  "origin": "John Truby, The Anatomy of Story (2007)",
+  "key_texts": [
+   "John Truby, The Anatomy of Story"
+  ],
+  "overview": "Character-web storytelling: weakness and need, desire, opponent, plan, battle, self-revelation, new equilibrium. The moral argument is decided in the battle; the opponent is a mirror, not a villain.",
+  "philosophy": "character-web + moral argument",
+  "stage_desc": {
+   "STASIS": "Weakness & Need — the flaw that will define the arc",
+   "INCITING": "Desire — the external goal",
+   "COMPLICATION": "Opponent — the necessary antagonist",
+   "SETUP": "Plan — the strategy that will be tested",
+   "CLIMAX": "Battle — the moral argument decided",
+   "RESOLUTION": "Self-Revelation — the truth the hero finally sees",
+   "RECONCILIATION": "New Equilibrium — the world rebalanced"
+  }
+ },
+ "seven_point.v0": {
+  "name": "Seven-Point Plot",
+  "origin": "Dan Wells (from the Star Trek RPG writers' room)",
+  "key_texts": [
+   "Dan Wells, 'Seven Point Story Structure' talk"
+  ],
+  "overview": "Hook, two plot turns, midpoint, two pinches, resolution. The pinches apply external pressure between turns; the midpoint shifts the story from reaction to action. Lightweight and reversal-driven.",
+  "philosophy": "lightweight reversal chain",
+  "stage_desc": {
+   "STASIS": "Hook — an intriguing starting image",
+   "INCITING": "Plot Turn 1 — the world changes",
+   "COMPLICATION": "Pinch — pressure applied",
+   "MIDPOINT": "midpoint — move from reaction to action",
+   "CRISIS": "Plot Turn 2 — the hero's power revealed",
+   "RESOLUTION": "Resolution"
+  }
+ }
+}

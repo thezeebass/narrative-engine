@@ -1,0 +1,132 @@
+{
+ "id": "hero_journey.v0",
+ "name": "Hero's Journey (Campbell/Vogler)",
+ "origin": "Campbell 1949; Vogler 1992",
+ "philosophy": "mythic transformation; ordinary/special world duality",
+ "slots": [
+  {
+   "beat_type": "ORDINARY_WORLD",
+   "window": [
+    0.0,
+    0.1
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "CALL",
+   "window": [
+    0.08,
+    0.15
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "arc enters motion",
+   "repeat": false
+  },
+  {
+   "beat_type": "REFUSAL",
+   "window": [
+    0.12,
+    0.2
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "lie resists change",
+   "repeat": false
+  },
+  {
+   "beat_type": "MENTOR",
+   "window": [
+    0.15,
+    0.22
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "THRESHOLD",
+   "window": [
+    0.2,
+    0.28
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "crossing: point of no return",
+   "repeat": false
+  },
+  {
+   "beat_type": "ESCALATION",
+   "window": [
+    0.25,
+    0.45
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "tests, allies, enemies",
+   "repeat": true
+  },
+  {
+   "beat_type": "APPROACH",
+   "window": [
+    0.4,
+    0.5
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "ORDEAL",
+   "window": [
+    0.45,
+    0.55
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "death-and-rebirth of the old self",
+   "repeat": false
+  },
+  {
+   "beat_type": "REWARD",
+   "window": [
+    0.5,
+    0.6
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "RETURN",
+   "window": [
+    0.55,
+    0.7
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "CLIMAX",
+   "window": [
+    0.8,
+    0.95
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "resurrection: lie accepted or rejected",
+   "repeat": false
+  },
+  {
+   "beat_type": "ELIXIR",
+   "window": [
+    0.9,
+    1.0
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "return with elixir: new equilibrium",
+   "repeat": false
+  }
+ ],
+ "invariants": [
+  "ordinary_and_special_world",
+  "resurrection_ordeal_mirror"
+ ]
+}

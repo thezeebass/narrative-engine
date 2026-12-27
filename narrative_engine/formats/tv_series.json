@@ -1,0 +1,18 @@
+{
+ "id": "tv_series",
+ "name": "TV Series (ongoing)",
+ "containers": [
+  "SERIES",
+  "SEASON"
+ ],
+ "episodes": [
+  6,
+  24
+ ],
+ "episode_skeleton": "story_circle.v0",
+ "pilot_skeleton": "three_act.v0",
+ "season_thread": true,
+ "series_thread": true,
+ "branching": false,
+ "notes": "pilot uses full skeleton; episodes use the episode engine; serial + episodic arcs"
+}

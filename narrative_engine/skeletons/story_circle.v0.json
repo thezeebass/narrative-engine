@@ -1,0 +1,91 @@
+{
+ "id": "story_circle.v0",
+ "name": "Story Circle (Harmon)",
+ "origin": "Harmon; fractal monomyth",
+ "philosophy": "minimal cycle; explicitly fractal",
+ "slots": [
+  {
+   "beat_type": "STASIS",
+   "window": [
+    0.0,
+    0.15
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "INCITING",
+   "window": [
+    0.1,
+    0.2
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "need recognized",
+   "repeat": false
+  },
+  {
+   "beat_type": "THRESHOLD",
+   "window": [
+    0.2,
+    0.3
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "go",
+   "repeat": false
+  },
+  {
+   "beat_type": "ESCALATION",
+   "window": [
+    0.25,
+    0.5
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "search: adapt",
+   "repeat": true
+  },
+  {
+   "beat_type": "MIDPOINT",
+   "window": [
+    0.5,
+    0.55
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "find",
+   "repeat": false
+  },
+  {
+   "beat_type": "CRISIS",
+   "window": [
+    0.6,
+    0.8
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "take: pay the price",
+   "repeat": false
+  },
+  {
+   "beat_type": "RETURN",
+   "window": [
+    0.75,
+    0.9
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "",
+   "repeat": false
+  },
+  {
+   "beat_type": "RESOLUTION",
+   "window": [
+    0.85,
+    1.0
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "changed",
+   "repeat": false
+  }
+ ],
+ "invariants": [
+  "leave_and_return_changed"
+ ]
+}

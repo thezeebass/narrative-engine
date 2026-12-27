@@ -1,0 +1,15 @@
+{
+ "id": "limited_series",
+ "name": "Limited Series",
+ "containers": [
+  "SEASON"
+ ],
+ "episodes": [
+  4,
+  10
+ ],
+ "episode_skeleton": "three_act.v0",
+ "season_thread": true,
+ "branching": false,
+ "notes": "one season arc; every episode is a mini-film carrying the season thread"
+}

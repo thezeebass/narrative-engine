@@ -1,0 +1,23 @@
+{
+ "id": "mystery",
+ "promise": "whodunit, fairly",
+ "situation_filter": [
+  "polti.11.the_enigma",
+  "polti.33.erroneous_judgment",
+  "polti.27.discovery_of_dishonor",
+  "polti.17.involuntary_crimes_of_love",
+  "polti.19.slaying_kin_unrecognized"
+ ],
+ "timing_modifiers": {
+  "TWIST": [
+   0.7,
+   0.8
+  ]
+ },
+ "arc_expectations": "detective arc flat-legal; culprit arc negative; reveal must obey planted clues",
+ "tone_register": "inquisitorial, clue-sown, retrospective",
+ "forbidden_moves": [
+  "clue_after_reveal",
+  "detective_without_theory_of_change"
+ ]
+}

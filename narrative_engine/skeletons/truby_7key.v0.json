@@ -1,0 +1,82 @@
+{
+ "id": "truby_7key.v0",
+ "name": "Seven Key Steps (Truby)",
+ "origin": "Truby 2007",
+ "philosophy": "character-web + moral argument",
+ "slots": [
+  {
+   "beat_type": "STASIS",
+   "window": [
+    0.0,
+    0.12
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "weakness and need",
+   "repeat": false
+  },
+  {
+   "beat_type": "INCITING",
+   "window": [
+    0.08,
+    0.18
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "desire: arc enters motion",
+   "repeat": false
+  },
+  {
+   "beat_type": "COMPLICATION",
+   "window": [
+    0.15,
+    0.3
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "opponent",
+   "repeat": false
+  },
+  {
+   "beat_type": "SETUP",
+   "window": [
+    0.25,
+    0.4
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "plan",
+   "repeat": false
+  },
+  {
+   "beat_type": "CLIMAX",
+   "window": [
+    0.7,
+    0.85
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "battle: moral argument decided",
+   "repeat": false
+  },
+  {
+   "beat_type": "RESOLUTION",
+   "window": [
+    0.75,
+    0.9
+   ],
+   "required_arc_delta": true,
+   "arc_coupling": "self-revelation",
+   "repeat": false
+  },
+  {
+   "beat_type": "RECONCILIATION",
+   "window": [
+    0.9,
+    1.0
+   ],
+   "required_arc_delta": false,
+   "arc_coupling": "new equilibrium",
+   "repeat": false
+  }
+ ],
+ "invariants": [
+  "opponent_slot_mandatory",
+  "moral_argument_decided_in_battle"
+ ]
+}
